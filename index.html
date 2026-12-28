@@ -86,15 +86,15 @@ body{background:var(--bg);color:var(--ink);font-size:16px}main{max-width:1700px;
 
 
 .hero-model{grid-template-rows:auto minmax(0,1fr) auto auto}
-.pour-strip{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:10px 16px;border-top:1px solid #e2e7f1;background:#faf9fe;font-size:13px;color:#524774}
-.pour-strip button{background:white;border:1px solid #d7d1e9;border-radius:7px;color:#574681;padding:4px 9px;font:inherit;font-weight:650;min-height:31px;cursor:pointer}
-#pourToggle{background:#ede8fa;color:#523a88}
-.pour-strip button:hover,.pour-strip button[aria-pressed=true],#pourToggle:hover,#pourToggle[aria-pressed=true]{color:#fff;background:#654c9c;border-color:#654c9c}
+.pour-strip{display:flex;flex-wrap:wrap;align-items:center;gap:9px;padding:10px 16px;border-top:1px solid #e2e7f1;background:#f8fafb;font-size:13px;color:#485863}
+.pour-strip button{background:white;border:1px solid #cfd7dc;border-radius:7px;color:#43515b;padding:4px 9px;font:inherit;font-weight:650;min-height:31px;cursor:pointer}
+#pourToggle{background:#e7ecef;color:#354751}
+.pour-strip button:hover,.pour-strip button[aria-pressed=true],#pourToggle:hover,#pourToggle[aria-pressed=true]{color:#fff;background:#465863;border-color:#465863}
 #pourWells{display:flex;flex-wrap:wrap;gap:5px;font-family:Arial,sans-serif}
 #pourWells:empty{display:none}
 #pourInfo{margin-right:auto;font-size:12px}
 .pour-metric .num{font-size:clamp(17px,1.4vw,21px)}
-.wd-levels tr.concrete th,.wd-state.poured{color:#5c4396;background:#f0ebfc}
+.wd-levels tr.concrete th,.wd-state.poured{color:#3e4c57;background:#e9edef}
 #detailPanel{z-index:65}
 #scene.pour-mode .stageLegend,#scene.pour-mode #scaleNote,#scene.pour-mode label:has(#groundVisible),#scene.pour-mode label:has(#trueScale){display:none}
 #scene.pour-mode .flyTools{top:auto;bottom:10px;left:12px;transform:none;flex-direction:row}
@@ -102,9 +102,9 @@ body{background:var(--bg);color:var(--ink);font-size:16px}main{max-width:1700px;
 .tl-lane:last-child .tl-mark{width:6px;height:10px!important;bottom:3px}
 .tl-lane:last-child .tl-mark:first-child{bottom:16px}
 @media(max-width:860px){.pour-metric{grid-column:1/-1}.pour-strip{padding:9px;gap:7px}}
-@media(max-width:760px){.register-table td[data-label="بتن‌ریزی"]{grid-column:1/-1;border-top:1px solid #eeeaf7}}
+@media(max-width:760px){.register-table td[data-label="بتن‌ریزی"]{grid-column:1/-1;border-top:1px solid #e2e7eb}}
 @media(max-width:600px){.stageLegend{flex-wrap:wrap;gap:5px;font-size:11px}.stageLegend i{margin-left:2px}.pour-strip button{padding:4px 7px}.pour-strip{font-size:12px}#pourInfo{margin:0}#pourWells{order:3;flex-basis:100%;justify-content:space-between;gap:3px}.pour-metric .num{margin-top:2px}.pour-metric{grid-template-columns:1fr 60px}}
-@media print{#pourWells button,#pourToggle{color:#584c75!important;background:white!important}.pour-strip{padding:4px}}
+@media print{#pourWells button,#pourToggle{color:#435361!important;background:white!important}.pour-strip{padding:4px}}
 
 </style></head><body><main>
 <header class="sitehead"><div class="brand"><div class="brandmark"><i></i><i></i><i></i></div><div><strong>سمندیس</strong><small>کنترل پروژه</small></div></div><nav class="site-nav" aria-label="بخش‌های گزارش"><a href="#overview">نمای کلی</a><a href="#timelineSection">تایم‌لاین</a><a href="#planAnalysis">پلان</a><a href="#registerSection">فهرست وضعیت</a></nav><div class="links"><a class="geo-link" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=QC5Q%2BFX%20Tehran%2C%20Iran">موقعیت پروژه</a><button onclick="window.print()">چاپ گزارش</button></div></header>
@@ -114,25 +114,25 @@ body{background:var(--bg);color:var(--ink);font-size:16px}main{max-width:1700px;
 <div class="actionset"><select id="isolateWell" aria-label="مقطع تکی هر چاه" onchange="setSolo(this.value)"><option value="">مقطع چاه</option></select><button title="تمام‌صفحه" aria-label="تغییر حالت تمام‌صفحه" id="maximize" onclick="fullScene()"><i class="expandicon"></i></button></div></div>
 <div class="canvaswrap three"><canvas id="three" tabindex="0" aria-label="مدل سه‌بعدی قابل چرخش و بزرگ‌نمایی"></canvas><div class="hover-card" id="threeHover"></div>
 <div class="flyTools"><button aria-label="بزرگ‌نمایی" onclick="zoomBy(1.2)">+</button><button id="zoomLevel" title="بازنشانی بزرگ‌نمایی" onclick="zoom=1;panX=panY=0;draw3()">۱۰۰٪</button><button aria-label="کوچک‌نمایی" onclick="zoomBy(1/1.2)">−</button><button class="reset" title="بازنشانی نما" aria-label="بازنشانی نما" onclick="solo?positionView(solo):view('iso')">⟳</button></div>
-<div class="stageLegend"><span><i style="--c:#0d9986"></i>پارت ۱</span><span><i style="--c:#3268d3"></i>پارت ۲</span><span><i style="--c:#b5682e"></i>کیج</span><span><i style="--c:#e89327"></i>در حال حفاری</span><span><i style="--c:#7761af"></i>بتن شمع</span></div>
+<div class="stageLegend"><span><i style="--c:#0d9986"></i>پارت ۱</span><span><i style="--c:#3268d3"></i>پارت ۲</span><span><i style="--c:#b5682e"></i>کیج</span><span><i style="--c:#e89327"></i>در حال حفاری</span><span><i style="--c:#757e86"></i>بتن شمع</span></div>
 <button id="exitSolo" hidden onclick="backToModel()">نمای کل پروژه</button><span id="scaleNote"></span></div>
 <div class="pour-strip">
 <button type="button" id="pourToggle" onclick="togglePours()" aria-pressed="false">نمای بتن‌ریزی</button>
 <div id="pourWells" dir="ltr" aria-label="مقطع چاه‌های بتن‌ریزی‌شده"></div>
 <span id="pourInfo"></span></div>
-<div class="stageFoot"><select id="layer" aria-label="انتخاب لایه مدل" onchange="changeLayer(this.value)" style="width:auto"><option value="both">چاه و ستون پارت انتخابی</option><option value="combined" selected>همهٔ لایه‌ها</option><option value="concrete">فقط بتن‌ریزی</option><option value="cages">فقط کیج‌ها</option><option value="columns">فقط ستون‌ها</option><option value="wells">فقط چاه‌ها</option></select><div class="model-controls"><label><input type="checkbox" id="groundVisible" checked onchange="draw3()">زمین</label><label><input type="checkbox" id="foundationVisible" checked onchange="draw3()">فونداسیون</label></div><label><input id="labelsOn" type="checkbox" onchange="draw3()">کد چاه‌ها</label><label><input id="trueScale" type="checkbox" onchange="draw3()">مقیاس یکنواخت</label><span class="keytip">جابجایی با Shift و کشیدن</span></div></article><aside class="dashboard-metrics" aria-label="شاخص‌های پیشرفت"><div class="metric-total"><span>مجموع وزن ستون‌های نصب‌شده</span><strong class="num" id="totalWeight">–</strong><small id="totalCount">–</small><div class="composition"><i id="composition1"></i><i id="composition2"></i></div><div class="composition-label"><span><i style="--legend:#179875"></i>پارت ۱</span><span><i style="--legend:#8bb6ed"></i>پارت ۲</span></div></div>
+<div class="stageFoot"><select id="layer" aria-label="انتخاب لایه مدل" onchange="changeLayer(this.value)" style="width:auto"><option value="both">چاه و ستون پارت انتخابی</option><option value="combined" selected>همهٔ لایه‌ها</option><option value="concrete">بتن و اجزای مدفون</option><option value="cages">فقط کیج‌ها</option><option value="columns">فقط ستون‌ها</option><option value="wells">فقط چاه‌ها</option></select><div class="model-controls"><label><input type="checkbox" id="groundVisible" checked onchange="draw3()">زمین</label><label><input type="checkbox" id="foundationVisible" checked onchange="draw3()">فونداسیون</label></div><label><input id="labelsOn" type="checkbox" onchange="draw3()">کد چاه‌ها</label><label><input id="trueScale" type="checkbox" onchange="draw3()">مقیاس یکنواخت</label><span class="keytip">جابجایی با Shift و کشیدن</span></div></article><aside class="dashboard-metrics" aria-label="شاخص‌های پیشرفت"><div class="metric-total"><span>مجموع وزن ستون‌های نصب‌شده</span><strong class="num" id="totalWeight">–</strong><small id="totalCount">–</small><div class="composition"><i id="composition1"></i><i id="composition2"></i></div><div class="composition-label"><span><i style="--legend:#179875"></i>پارت ۱</span><span><i style="--legend:#8bb6ed"></i>پارت ۲</span></div></div>
 <div class="metric-row" style="--metric:#3986b2"><div><span>اتمام حفاری</span><strong class="num" id="completeWells">–</strong><small id="pendingWells">–</small><div class="metric-line"><i id="wellBar"></i></div></div><div class="metric-ring" id="ringWell"><b id="pctWell">–</b></div></div>
 <div class="metric-row" style="--metric:#179875"><div><span>نصب ستون پارت ۱</span><strong class="num" id="p1Weight">–</strong><small id="p1Count">–</small></div><div class="metric-ring" id="ringP1"><b id="pctP1">–</b></div></div>
 <div class="metric-row" style="--metric:#3f6eb5"><div><span>نصب ستون پارت ۲</span><strong class="num" id="p2Weight">–</strong><small id="p2Count">–</small></div><div class="metric-ring" id="ringP2"><b id="pctP2">–</b></div></div>
-<div class="metric-row" style="--metric:#ae6a34"><div><span>نصب کیج</span><strong class="num" id="cageCount">–</strong><small id="cageWeight">–</small><div class="metric-line"><i id="cageBar"></i></div></div><div class="metric-ring" id="ringCage"><b id="pctCage">–</b></div></div><div class="metric-row pour-metric" style="--metric:#7761af"><div><span>بتن‌ریزی شمع‌ها</span><strong class="num" id="pourVolume">–</strong><small id="pourCount">–</small></div><div class="metric-ring" id="ringPour" title="درصد چاه‌های دارای بتن‌ریزی ثبت‌شده"><b id="pctPour">–</b></div></div></aside></section><section class="panel timeline" id="timelineSection" aria-label="تایم‌لاین پیشرفت پروژه">
+<div class="metric-row" style="--metric:#ae6a34"><div><span>نصب کیج</span><strong class="num" id="cageCount">–</strong><small id="cageWeight">–</small><div class="metric-line"><i id="cageBar"></i></div></div><div class="metric-ring" id="ringCage"><b id="pctCage">–</b></div></div><div class="metric-row pour-metric" style="--metric:#757e86"><div><span>بتن‌ریزی شمع‌ها</span><strong class="num" id="pourVolume">–</strong><small id="pourCount">–</small></div><div class="metric-ring" id="ringPour" title="درصد چاه‌های دارای بتن‌ریزی ثبت‌شده"><b id="pctPour">–</b></div></div></aside></section><section class="panel timeline" id="timelineSection" aria-label="تایم‌لاین پیشرفت پروژه">
 <div class="tl-head"><div class="tl-title"><h2>حفاری، نصب و بتن‌ریزی هفتگی</h2><div class="tl-date"><strong id="dateText"></strong><span id="timeMode" class="tl-mode"></span></div></div>
 <div class="tl-controls"><button class="tl-icon" title="رویداد قبلی" aria-label="رویداد قبلی" onclick="eventStep(-1)">قبلی</button><button class="tl-play" id="playButton" onclick="togglePlayback()" aria-label="پخش روند اجرای پروژه"><span id="playGlyph">▶</span><span id="playLabel">پخش روند</span></button><button class="tl-icon" title="رویداد بعدی" aria-label="رویداد بعدی" onclick="eventStep(1)">بعدی</button><select id="speed" onchange="changeSpeed()" aria-label="سرعت پخش"><option value="800">آهسته</option><option value="450" selected>عادی</option><option value="180">سریع</option></select><select id="eventDate" onchange="jumpDate(this.value)" aria-label="انتخاب تاریخ رویداد"><option value="">انتخاب تاریخ</option></select><button class="tl-latest" onclick="latest()">آخرین وضعیت</button></div></div>
-<div class="histwrap"><canvas id="history" aria-label="نمودار هفتگی رویدادهای اجرا"></canvas><div id="histtip" hidden></div></div><div class="tl-scrub"><input id="time" type="range" min="0" max="1" value="1" oninput="scrubDate(this.value)" aria-label="انتخاب روز گزارش"></div><details id="moreTime"><summary>تفکیک فعالیت‌ها</summary><div class="tl-scroll"><div class="tl-grid" id="tlGrid"><div class="tl-labels"><div class="tl-label-month">فعالیت</div><div class="tl-lane-label"><i style="--lane:#3986b2"></i><span>اتمام حفاری</span><b id="tlCount0"></b></div><div class="tl-lane-label"><i style="--lane:#ae6a34"></i><span>نصب کیج</span><b id="tlCount1"></b></div><div class="tl-lane-label"><i style="--lane:#179875"></i><span>پارت ۱</span><b id="tlCount2"></b></div><div class="tl-lane-label"><i style="--lane:#3f6eb5"></i><span>پارت ۲</span><b id="tlCount3"></b></div><div class="tl-lane-label"><i style="--lane:#7761af"></i><span>بتن‌ریزی</span><b id="tlCount4"></b></div><div class="tl-label-month"></div></div><div class="tl-plot"><div class="tl-months" id="tlMonths"></div><div class="tl-lanes" id="tlLanes"></div><div class="tl-cursor" id="tlCursor"></div></div></div></div>
+<div class="histwrap"><canvas id="history" aria-label="نمودار هفتگی رویدادهای اجرا"></canvas><div id="histtip" hidden></div></div><div class="tl-scrub"><input id="time" type="range" min="0" max="1" value="1" oninput="scrubDate(this.value)" aria-label="انتخاب روز گزارش"></div><details id="moreTime"><summary>تفکیک فعالیت‌ها</summary><div class="tl-scroll"><div class="tl-grid" id="tlGrid"><div class="tl-labels"><div class="tl-label-month">فعالیت</div><div class="tl-lane-label"><i style="--lane:#3986b2"></i><span>اتمام حفاری</span><b id="tlCount0"></b></div><div class="tl-lane-label"><i style="--lane:#ae6a34"></i><span>نصب کیج</span><b id="tlCount1"></b></div><div class="tl-lane-label"><i style="--lane:#179875"></i><span>پارت ۱</span><b id="tlCount2"></b></div><div class="tl-lane-label"><i style="--lane:#3f6eb5"></i><span>پارت ۲</span><b id="tlCount3"></b></div><div class="tl-lane-label"><i style="--lane:#757e86"></i><span>بتن‌ریزی</span><b id="tlCount4"></b></div><div class="tl-label-month"></div></div><div class="tl-plot"><div class="tl-months" id="tlMonths"></div><div class="tl-lanes" id="tlLanes"></div><div class="tl-cursor" id="tlCursor"></div></div></div></div>
 </details><div class="tl-foot"><div id="tlSummary" class="tl-event"></div><div class="tl-range"><span id="minDate"></span><span>—</span><span id="maxDate"></span></div></div>
 </section>
 <section id="planAnalysis"><div class="phasebar"><div class="seg"><button id="phase1" class="on" onclick="setPhase(1)">پارت ۱</button><button id="phase2" onclick="setPhase(2)">پارت ۲</button></div><div class="actions"><input class="control search" id="search" aria-label="جست‌وجوی چاه یا ستون" placeholder="جست‌وجوی چاه یا ستون" oninput="render()"><select class="control" id="filter" aria-label="فیلتر وضعیت" style="width:auto" onchange="render()"><option value="all">همه وضعیت‌ها</option><option value="drilled">چاه حفاری‌شده</option><option value="drilling">چاه در حال حفاری</option><option value="none">چاه حفاری‌نشده</option><option value="installed">ستون نصب‌شده</option><option value="notinstalled">ستون نصب‌نشده</option><option value="cageinstalled">کیج نصب‌شده</option><option value="cagenotinstalled">کیج نصب ثبت‌نشده</option><option value="poured">چاه بتن‌ریزی‌شده</option></select></div></div>
 </section><section class="secondary-visuals"><article class="panel plan-panel"><div class="panel-head"><div><h2>پلان چاه‌ها و ستون‌ها</h2><div class="hint">برای بررسی هر موقعیت، روی آن بزنید</div></div><span class="pill">نمای بالا</span></div><div class="canvaswrap"><canvas id="plan" aria-label="پلان چاه‌ها و ستون‌ها دیجیتال"></canvas><div class="hover-card" id="planHover"></div></div><div class="legend" id="legend"></div><div class="toolbar"><span id="planTips">□ وضعیت چاه &nbsp; + وضعیت ستون &nbsp; | &nbsp; کد چاه کنار هر موقعیت</span></div></article><article class="panel trend-panel"><div class="panel-head"><h2>وزن تجمعی نصب</h2><small>وزن نصب‌شده · تن</small></div><div class="canvaswrap"><canvas id="trend" aria-label="نمودار روند نصب وزنی"></canvas></div><div class="trend-legend"><span><i style="--legend:#179875"></i>پارت ۱</span><span><i style="--legend:#3f6eb5"></i>پارت ۲</span></div></article></section><section class="under" id="registerSection"><article class="panel detail-drawer" id="detailPanel" hidden aria-label="جزئیات موقعیت"><div class="panel-head"><h2>مشخصات موقعیت انتخابی</h2><button class="btn drawer-close" onclick="selectPoint(null)" aria-label="بستن جزئیات">×</button></div><div class="body" id="detail"></div></article><article class="panel register"><div class="panel-head register-header"><div><h2>فهرست وضعیت موقعیت‌ها</h2><div class="register-metahead"><span id="countText"></span><span>·</span><span id="registerDate"></span></div></div><div class="register-actions"><div class="reg-switch" role="group" aria-label="نحوه نمایش"><button id="regCompact" onclick="setRegisterMode(false)" aria-pressed="false">خلاصه</button><button id="regDetailed" onclick="setRegisterMode(true)" aria-pressed="true">تاریخ و وزن</button></div><select id="regSort" onchange="sortRegister()" aria-label="ترتیب فهرست"><option value="axis">ترتیب آکس</option><option value="installed">نصب‌شده‌ها ابتدا</option><option value="excavation">حفاری‌شده‌ها ابتدا</option></select></div></div>
-<div class="register-wrap"><table class="register-table" id="registerTable"><colgroup><col style="width:9%"><col style="width:15%"><col style="width:19%"><col style="width:19%"><col style="width:19%"><col style="width:19%"></colgroup><thead><tr><th>چاه</th><th>حفاری</th><th><i class="headmark" style="--reg:#179875"></i>پارت ۱</th><th><i class="headmark" style="--reg:#3f6eb5"></i>پارت ۲</th><th><i class="headmark" style="--reg:#ae6a34"></i>کیج</th><th><i class="headmark" style="--reg:#7761af"></i>بتن‌ریزی</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="register-wrap"><table class="register-table" id="registerTable"><colgroup><col style="width:9%"><col style="width:15%"><col style="width:19%"><col style="width:19%"><col style="width:19%"><col style="width:19%"></colgroup><thead><tr><th>چاه</th><th>حفاری</th><th><i class="headmark" style="--reg:#179875"></i>پارت ۱</th><th><i class="headmark" style="--reg:#3f6eb5"></i>پارت ۲</th><th><i class="headmark" style="--reg:#ae6a34"></i>کیج</th><th><i class="headmark" style="--reg:#757e86"></i>بتن‌ریزی</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="register-footer"><small id="pageInfo"></small><div class="pager"><button id="prevPage" onclick="turnPage(-1)" aria-label="صفحه قبل">قبلی</button><span id="regPages"></span><button id="nextPage" onclick="turnPage(1)" aria-label="صفحه بعد">بعدی</button></div></div></article></section>
 <div class="footer"><details><summary>منبع داده‌ها و فرض‌های مدل</summary><div>منبع: فایل «اخرین وضعیت.xlsx»، شیت 050926، ردیف‌های ۳ تا ۳۹. وزن نصب بر اساس وزن تحویلی قطعه‌ای است که تاریخ نصب آن ثبت شده. تاریخ‌های حفاری از شروع و پایان ثبت‌شده استخراج شده‌اند؛ عمق روزهای گذشته برای چاه‌های در حال حفاری موجود نیست. پلان از نقشه‌ها بازترسیم شده است؛ چاه‌ها مربعی‌اند. روی فونداسیون −۱۸٫۸۰، کف −۲۰٫۳۰ و پای ستون پارت ۱ −۲۲٫۰۰ (مدفون ۱٫۷۰ متر در شمع) است. طول و تراز اتصال پارت ۲ از ابعاد و ترازهای شاپ اَسمبلی استخراج شده؛ طول پارت ۱ از اختلاف تراز پای ستون و اتصال پارت ۲ محاسبه شده و نیازمند تطبیق با شاپ پارت ۱ است. مقطع صلیبی فلنج‌دار ۵۰۰×۵۰۰ میلی‌متر مطابق نمونه شاپ پارت ۲ بازسازی شده؛ تغییر جهت موضعی، ضخامت تک‌تک ورق‌ها، اتصالات فرعی و گل‌میخ‌ها عیناً مدل نشده‌اند. فونداسیون و زمین به عنوان احجام مرجع نشان داده شده‌اند، نه ثبت اجرا؛ حدود پلان آن‌ها تقریبی و فاقد برداشت جغرافیایی است. کیج‌ها ۱٫۵ متر بلندتر از شمع، از ته شمع تا روی فونداسیون؛ قطر و تعداد میلگرد نمایشی هستند. وزن کیج‌ها از اکسل است. تاریخ نصب کیج‌های B5، D5 و F5 در ۵ دی و بتن‌ریزی روزهای ۱۱ و ۱۲ آذر ۱۴۰۵ بر اساس گزارش کارگاه اضافه شده‌اند. بتن هر شمع از کف حفاری تا نیمهٔ ضخامت پی در تراز −۱۹٫۵۵ متر نمایش داده می‌شود. حجم تقریبی ۱۸ مترمکعب برای هر چاه از گزارش کارگاه گرفته شده و از مقطع نمایشی محاسبه نشده است. کد پارت ۱ در E7 بین اکسل و نقشه متفاوت است. موقعیت 2C/30 فاقد گزارش است و در آمار وارد نشده. آخرین تاریخ رویداد ثبت‌شده ملاک انتهای محور زمان است؛ آخرین عمق حفاری و وضعیت ساخت مربوط به فایل مبناست.</div></details></div></main>
 <script>
@@ -220,7 +220,7 @@ function wellDetails(p){
 
 function selectPoint(k){selected=k;focusPos='';render();if(k)el('detailPanel').scrollTop=0}
 const eventDates=[...new Set(events)].sort();
-const laneConfig=[{label:'اتمام حفاری',color:'#3986b2',points:data[0].points,key:'end'},{label:'نصب کیج',color:'#ae6a34',points:data[0].points,key:'cage'},{label:'نصب پارت ۱',color:'#179875',points:data[0].points,key:'installedDate'},{label:'نصب پارت ۲',color:'#3f6eb5',points:data[1].points,key:'installedDate'},{label:'بتن‌ریزی',color:'#7761af',points:data[0].points,key:'pourDate'}];
+const laneConfig=[{label:'اتمام حفاری',color:'#3986b2',points:data[0].points,key:'end'},{label:'نصب کیج',color:'#ae6a34',points:data[0].points,key:'cage'},{label:'نصب پارت ۱',color:'#179875',points:data[0].points,key:'installedDate'},{label:'نصب پارت ۲',color:'#3f6eb5',points:data[1].points,key:'installedDate'},{label:'بتن‌ریزی',color:'#757e86',points:data[0].points,key:'pourDate'}];
 const lanes=laneConfig.map(l=>{const groups={};for(const p of l.points){const d=p.source?.[l.key];if(d)(groups[d]??=[]).push(p.location)}return {...l,groups}});
 const indexOfDate=x=>Math.round((Date.parse(x)-Date.parse(minDate))/DAY);
 const pctDate=x=>100*indexOfDate(x)/days;
@@ -269,7 +269,7 @@ function renderRegister(list){
  el('rows').innerHTML=filtered.slice(start,end).map(p=>{const r=rec(p),a=data[0].points.find(q=>q.location===p.location&&q.source),b=data[1].points.find(q=>q.location===p.location&&q.source);
  const well=p.source?'<span class="reg-primary"><b>'+ (r.depth!==''?fa(r.depth):'—')+'</b> <small>متر</small></span>'+badge(statuses[r.drill][0],statuses[r.drill][1])+'<div class="reg-meta"><span>طراحی</span><b>'+fa(r.target)+' متر</b></div>':unknown;
  const cage=p.source?'<span class="reg-primary"><bdi dir="ltr">'+safe(r.wellType)+'</bdi><small> · '+fa(r.cageLength)+' متر</small></span>'+badge(r.cageInstalled?'نصب‌شده':'نصب ثبت‌نشده',r.cageInstalled?'#ae6a34':'#a9b5c0')+meta(r.cageInstalled?r.cage:null,r.cageInstalled?r.cageWeight:null):unknown;
- const concrete=!p.source?unknown:r.poured?'<span class="reg-primary">'+approxVolume(r.pourVolume)+'</span>'+badge('تا نیمهٔ پی','#7761af')+'<div class="reg-meta"><span class="reg-date" dir="ltr">'+dateFa(r.pourDate)+'</span></div>':'<span class="reg-primary">—</span>'+badge('ثبت نشده','#a9b5c0');
+ const concrete=!p.source?unknown:r.poured?'<span class="reg-primary">'+approxVolume(r.pourVolume)+'</span>'+badge('تا نیمهٔ پی','#757e86')+'<div class="reg-meta"><span class="reg-date" dir="ltr">'+dateFa(r.pourDate)+'</span></div>':'<span class="reg-primary">—</span>'+badge('ثبت نشده','#a9b5c0');
  return '<tr class="'+(selected===p.key?'chosen':'')+'"><td class="reg-well"><button class="reg-location" onclick="selectPoint(&quot;'+p.key+'&quot;)" title="جزئیات چاه"><bdi dir="ltr">'+safe(p.location==='فاقد ردیف در گزارش'?p.code:p.location)+'</bdi></button><small>مشخصات</small></td><td data-label="حفاری">'+well+'</td><td data-label="پارت ۱">'+part(a)+'</td><td data-label="پارت ۲">'+part(b||(!p.source?p:null))+'</td><td data-label="کیج">'+cage+'</td><td data-label="بتن‌ریزی">'+concrete+'</td></tr>'}).join('')||'<tr><td colspan="6" class="reg-empty">موقعیتی مطابق فیلتر انتخابی وجود ندارد.</td></tr>';
 }
 function totals(n){const a=data[n-1].points.filter(p=>p.source),installed=a.filter(p=>rec(p).install==='installed');return {n:installed.length,w:installed.reduce((x,p)=>x+(Number(rec(p).weight)||0),0),d:a.filter(p=>isBy(p.source.delivered)).length,total:a.length}}
@@ -287,7 +287,7 @@ function render(){const list=pts(),wells=data[0].points.filter(p=>p.source), com
  renderRegister(list);updateTimeline();el('detailPanel').hidden=!selected;
  const p=list.find(x=>x.key===selected);if(!p)el('detail').innerHTML='<div class="selection">برای مشاهده تاریخ و وزن هر دو پارت، روی موقعیت موردنظر کلیک کنید.</div>';else if(!p.source)el('detail').innerHTML='<div class="note">'+safe(p.code)+' فاقد ردیف در گزارش است.</div>';else el('detail').innerHTML=wellDetails(p);
  el('detailPanel').querySelector('h2').innerHTML=p?'مشخصات چاه <bdi class="wd-num wd-code" dir="ltr">'+safe(p.location)+'</bdi>':'مشخصات موقعیت';
- el('legend').innerHTML=['drilled','drilling','none','unknown'].map(k=>'<span><i class="dot" style="--c:'+statuses[k][1]+'"></i>'+statuses[k][0]+'</span>').join('')+'<span><i class="dot" style="--c:#179875"></i>پارت ۱ نصب</span><span><i class="dot" style="--c:#3f6eb5"></i>پارت ۲ نصب</span><span><i class="dot" style="--c:#ae6a34"></i>کیج نصب‌شده</span><span><i class="dot" style="--c:#7761af"></i>بتن شمع</span>';
+ el('legend').innerHTML=['drilled','drilling','none','unknown'].map(k=>'<span><i class="dot" style="--c:'+statuses[k][1]+'"></i>'+statuses[k][0]+'</span>').join('')+'<span><i class="dot" style="--c:#179875"></i>پارت ۱ نصب</span><span><i class="dot" style="--c:#3f6eb5"></i>پارت ۲ نصب</span><span><i class="dot" style="--c:#ae6a34"></i>کیج نصب‌شده</span><span><i class="dot" style="--c:#757e86"></i>بتن شمع</span>';
  drawPlan();draw3();drawTrend();drawHistory()
 }
 function drawTrend(){const {ctx,w,h}=setup(el('trend'));if(!w||!h)return;const m=42, top=18,base=h-30,X=n=>m+n/days*(w-2*m),Y=n=>base-n/140*(base-top);
@@ -311,7 +311,7 @@ function drawPlan(){const {ctx,w,h}=setup(el('plan'));if(!w||!h)return;const s=M
  txt(ctx,'≈ 24.4 m',w/2,rulerY+12,'#49657c',10);
  hit2=[];pts().forEach(p=>{let [x,y]=q(p.x,p.y),r=rec(p),sel=selected===p.key,visible=matches(p);ctx.globalAlpha=visible?1:.18;let c=r.install==='installed'?(phase===1?'#179875':'#3f6eb5'):'#c5ced5', radius=Math.max(5,s*.63);
  let sz=radius+1.5;ctx.fillStyle=r.drill==='drilled'?'#d8eaf4':r.drill==='drilling'?'#fff0c5':'#fff';ctx.fillRect(x-sz,y-sz,sz*2,sz*2);ctx.strokeStyle=statuses[r.drill][1];ctx.lineWidth=sel?2:1.6;ctx.setLineDash(r.drill==='none'||r.drill==='unknown'?[3,2]:[]);ctx.strokeRect(x-sz,y-sz,sz*2,sz*2);ctx.setLineDash([]);
- if(r.poured){ctx.fillStyle='#e5def7';ctx.fillRect(x-sz+1,y-sz+1,2*sz-2,2*sz-2);ctx.strokeStyle='#7761af';ctx.lineWidth=2;ctx.strokeRect(x-sz-2,y-sz-2,2*sz+4,2*sz+4)}
+ if(r.poured){ctx.fillStyle='#d9dddf';ctx.fillRect(x-sz+1,y-sz+1,2*sz-2,2*sz-2);ctx.strokeStyle='#757e86';ctx.lineWidth=2;ctx.strokeRect(x-sz-2,y-sz-2,2*sz+4,2*sz+4)}
  const half=radius*.62,f=half*.36;poly(ctx,[[x-f,y-half],[x+f,y-half],[x+f,y-f],[x+half,y-f],[x+half,y+f],[x+f,y+f],[x+f,y+half],[x-f,y+half],[x-f,y+f],[x-half,y+f],[x-half,y-f],[x-f,y-f]],c,sel?'#173650':'#526c81',.8);
  if(r.cageInstalled){ctx.fillStyle='#ae6a34';ctx.fillRect(x+radius-3,y-radius-3,5,5)}
  if(sel){ctx.strokeStyle='#153d58';ctx.lineWidth=1.7;ctx.strokeRect(x-radius-5,y-radius-5,2*radius+10,2*radius+10)}
@@ -388,13 +388,13 @@ function draw3(){
  function perimeter(arr,lineW,col,alpha=1){for(let i=0;i<arr.length;i++)bar(arr[i],arr[(i+1)%arr.length],lineW,col,alpha)}
  const pin=(x,y,z,r)=>[[-r,-r],[r,-r],[r,r],[-r,r]].map(([dx,dy])=>proj(x+dx,y+dy,z));
  const details=!!solo||scale>19;
- function steel(x,y,z0,z1,N,cut=false){
+ function steel(x,y,z0,z1,N,cut=false,embedded=false){
   const col=N===1?0x0d9986:0x3268d3;let width=.50,flange=.3,t=.039;
   box(x,y,z0,z1,.038,.43,col);box(x,y,z0,z1,.43,.038,col);
   for(const sign of [-1,1]){box(x+sign*(width-t)/2,y,z0,z1,t,flange,col);box(x,y+sign*(width-t)/2,z0,z1,flange,t,col)}
-  for(const z of cut?[N===1?z1:z0]:[z0,z1]){box(x,y,z-.045,z+.045,.55,.55,0x263e57);box(x,y,z+.045,z+.067,.55,.55,0x9caab2)}
-  if((details&&!cut)||(cut&&N===1)){for(let dx of [-.19,.19])for(let dy of [-.19,.19])box(x+dx,y+dy,z1+.06,z1+.105,.056,.056,0x364358)}
-  if(!cut)for(let dz of [.12,.4])for(let z of [z0+dz,z1-dz]){box(x,y,z-.018,z+.018,.53,.53,mult(col,1.3))}
+  for(const z of embedded?[z0]:cut?[N===1?z1:z0]:[z0,z1]){box(x,y,z-.045,z+.045,.55,.55,0x263e57);box(x,y,z+.045,z+.067,.55,.55,0x9caab2)}
+  if((details&&!cut)||(cut&&N===1&&!embedded)){for(let dx of [-.19,.19])for(let dy of [-.19,.19])box(x+dx,y+dy,z1+.06,z1+.105,.056,.056,0x364358)}
+  if(!cut||embedded)for(let dz of [.12,.4])for(let z of embedded?[z0+dz]:[z0+dz,z1-dz]){box(x,y,z-.018,z+.018,.53,.53,mult(col,1.3))}
  }
  function cage(x,y,l,u){
   const r=.535,n=details?24:12,rad=(t,z)=>proj(x+r*Math.cos(t),y+r*Math.sin(t),z);
@@ -402,6 +402,29 @@ function draw3(){
   const steps=Math.ceil((u-l)/(details?.23:.39));
   for(let j=0;j<=steps;j++){let z=l+(u-l)*j/steps;let v=Array.from({length:n},(_,i)=>rad(i*2*Math.PI/n,z));perimeter(v,Math.max(.58,scale*.024),j%4?0xb5682e:0x683919)}
  }
+
+ // Draw the far side of the concrete behind the reinforcing steel, and its near faces over it.
+ function pourBacking(x,y,toe){
+   const top=pin(x,y,pourTop,.65),base=pin(x,y,toe,.65);
+   const facing=[-ca,sa,ca,-sa];
+   face(base,0x717577,.78,.65);
+   for(let i=0;i<4;i++){
+     if(facing[i]>=0)continue;
+     const j=(i+1)%4;
+     face([top[i],top[j],base[j],base[i]],0x96999b,.81,.90)
+   }
+ }
+ function pourSurface(x,y,toe,active){
+   const top=pin(x,y,pourTop,.65),base=pin(x,y,toe,.65);
+   const edge=active?0x39444a:0x61676b;
+   const alpha=active?.31:.43;
+   box(x,y,toe,pourTop,1.30,1.30,0xa8aaab,alpha,1.18);
+   perimeter(top,Math.min(2.5,Math.max(1.2,scale*.048)),edge,.93);
+   perimeter(base,1,edge,.8);
+   const facing=[-ca,sa,ca,-sa];
+   for(let i=0;i<4;i++)if(facing[i]>0||facing[(i+3)%4]>0)bar(top[i],base[i],.9,edge,.7)
+ }
+
  const curr=pts(),pairs=curr.map(p=>({p,a:stages[0].get(p.location),b:stages[1].get(p.location)}));
  hit3=[];legendMarks=[];const shafts=[],marked=[],baseZ=LEVEL.foundationTop;let visibleCount=0;
  const concreteMarks=[];
@@ -422,31 +445,34 @@ function draw3(){
      const pr=.74,wd=.135;
      for(let sign of [-1,1]){box(x+sign*(pr-wd/2),y,start-.36,start+.04,wd,pr*2,C);box(x,y+sign*(pr-wd/2),start-.36,start+.04,pr*2-wd*2,wd,C)}
      face(pin(x,y,start-.31,.611),act?0x82470a:0x193349);
-     if(finish!==null){let end=pin(x,y,finish,.65);shafts.push({x,y,hole,end,C,act,active,filled:colOk||s.cageInstalled});addHit(p,proj(x,y,start),proj(x,y,finish),Math.max(6,scale*.59),4)}
+     if(finish!==null){let end=pin(x,y,finish,.65);shafts.push({x,y,poured:s.poured&&showPour,hole,end,C,act,active,filled:colOk||s.cageInstalled});addHit(p,proj(x,y,start),proj(x,y,finish),Math.max(6,scale*.59),4)}
     }else{perimeter(hole,1.5,C);bar(hole[0],hole[2],.9,C);bar(hole[1],hole[3],.9,C)}
     addHit(p,proj(x,y,start),proj(x,y,start),Math.max(9,scale*.77),-1)
    }
+   if(s.poured&&showPour)pourBacking(x,y,pourBase(s));
    if(s.cageInstalled&&showCage){cage(x,y,s.pileBottom,LEVEL.foundationTop);addHit(p,proj(x,y,s.pileBottom),proj(x,y,LEVEL.foundationTop),Math.max(7,scale*.61))}
    if(showCage&&s.cage===cutoff&&!solo&&camera==='iso'&&!showLabels&&!active)freshCages.push({p,pt:proj(x,y,LEVEL.foundationTop)})
    if(showSteel)for(let i=0;i<2;i++){if(!installed[i]||(layer==='both'&&i+1!==phase))continue;const [lo,hi]=columnRange(i+1,i?b:a);steel(x,y,lo,hi,i+1);addHit(p,proj(x,y,lo),proj(x,y,hi),Math.max(6,scale*.32),-1)}
    if(s.poured&&showPour){
     const toe=pourBase(s),low=proj(x,y,toe),high=proj(x,y,pourTop);
-    box(x,y,toe,pourTop,1.30,1.30,active?0xa395cb:0x998ebe,1,1.35);
-    const edge=active?0x442775:0x64499f;
-    perimeter(pin(x,y,pourTop,.65),Math.min(3,Math.max(1.6,scale*.085)),edge);
-    perimeter(pin(x,y,toe,.65),1,edge);
+    // Cut the view at the top of the footing without adding a fictitious end plate.
+    if(modePour){
+      if(s.cageInstalled)cage(x,y,s.pileBottom,LEVEL.foundationTop);
+      if(installed[0])steel(x,y,LEVEL.base,LEVEL.foundationTop,1,true,true);
+    }
+    pourSurface(x,y,toe,active);
     addHit(p,low,high,Math.max(7,scale*.73),-2);
     if(modePour)concreteMarks.push({p,s,low,high,active})
    }
    if(!modePour&&(active||showLabels))marked.push([p,proj(x,y,installed[1]&&showSteel?Math.max(0,s.part2Top):Math.max(0,start)),active]);
  }
  // Transparent shaft envelopes stop at measured toe elevations, with no solid fictitious fill.
- for(const {hole,end,C,act,active,filled} of shafts){
-  const a=active?.18:modeWell?.16:act?.095:filled?.016:.044;
+ for(const {hole,end,C,act,active,filled,poured} of shafts){
+  const a=active&&poured?.026:active?.18:modeWell?.16:act?.095:filled?.016:.044;
   for(let i=0;i<4;i++){let j=(i+1)%4;face([hole[i],hole[j],end[j],end[i]],C,a);bar(hole[i],end[i],active?1.2:.69,C,active?.86:modeWell?.57:act?.42:filled?.11:.21)}
   perimeter(end,.68,C,.40)
  }
- if(sf){box(ox,oy,-20.3,-18.8,rx*2,ry*2,0xb4bdc4,modePour?.19:solo?.34:.54,.7);perimeter(bounds(-18.8),1.1,0x687a8a,.82);perimeter(bounds(-20.3),.9,0x788b99,.8);
+ if(sf){box(ox,oy,-20.3,-18.8,rx*2,ry*2,0xb4bdc4,modePour?.12:solo?(showPour&&rec(anchor).poured?.23:.49):showPour&&list.some(({p})=>rec(p).poured)?.46:.54,.7);perimeter(bounds(-18.8),1.1,0x687a8a,.82);perimeter(bounds(-20.3),.9,0x788b99,.8);
  for(let i=-Math.floor(rx/2);i<=rx/2;i++)bar(proj(ox+i*2,oy-ry,-18.8),proj(ox+i*2,oy+ry,-18.8),.6,0x67788a,.26);
  for(let i=-Math.floor(ry/2);i<=ry/2;i++)bar(proj(ox-rx,oy+i*2,-18.8),proj(ox+rx,oy+i*2,-18.8),.6,0x67788a,.26)}
  if(sg){
@@ -473,21 +499,21 @@ function draw3(){
  if(modePour){
    const compact=w<570,occupied=[];
    if(visibleCount){
-    txt(ctx,'بتن‌ریزی تا نیمهٔ فونداسیون',w/2,23,'#443372',compact?15:17,'center','700');
+    txt(ctx,'بتن‌ریزی تا نیمهٔ فونداسیون',w/2,23,'#273d50',compact?15:17,'center','700');
     txt(ctx,'تراز روی بتن  ⁦−۱۹٫۵۵⁩ متر  ·  ضخامت پی  ۱٫۵۰ متر',w/2,48,'#445774',compact?12:13,'center','600');
    }
    if(sf&&camera!=='top'&&Math.abs(Math.cos(az))>.4){
      const edge=oy+Math.sign(ca)*ry;
-     line(ctx,proj(ox-rx,edge,pourTop),proj(ox+rx,edge,pourTop),'#67449f',1.35,[5,4])
+     line(ctx,proj(ox-rx,edge,pourTop),proj(ox+rx,edge,pourTop),'#424c54',1.35,[5,4])
    }
    for(const {p,s,low,high,active} of concreteMarks.sort((a,b)=>Number(b.active)-Number(a.active))){
      const xx=low[0],yy=Math.max(low[1],high[1])+Math.min(38,scale*se)+21;
      if(xx<16||xx>w-16||yy>h-18||yy<73||occupied.some(([a,b])=>Math.abs(a-xx)<(compact?38:63)&&Math.abs(b-yy)<58))continue;
      occupied.push([xx,yy]);
-     line(ctx,[xx,low[1]+1],[xx,yy-10],'#9485b7',1,[3,3]);
-     ctx.font='bold '+(compact?12:15)+'px Arial,sans-serif';ctx.textAlign='center';ctx.fillStyle=active?'#d56424':'#3d3166';ctx.fillText(p.location,xx,yy);
+     line(ctx,[xx,low[1]+1],[xx,yy-10],'#74828c',1,[3,3]);
+     ctx.font='bold '+(compact?12:15)+'px Arial,sans-serif';ctx.textAlign='center';ctx.fillStyle=active?'#d56424':'#2b3d4c';ctx.fillText(p.location,xx,yy);
      txt(ctx,shortDay(s.pourDate),xx,yy+20,'#425874',compact?11:13,'center','600');
-     if(w>=715&&yy<h-65&&Math.abs(ca)>.84)txt(ctx,'حدود '+fa(s.pourVolume)+' مترمکعب',xx,yy+41,'#60458d',13,'center','600');
+     if(w>=715&&yy<h-65&&Math.abs(ca)>.84)txt(ctx,'حدود '+fa(s.pourVolume)+' مترمکعب',xx,yy+41,'#435562',13,'center','600');
    }
  }
  if(sg&&!solo&&zoom<1.6&&elev>.2){for(const [k,x] of gx){let p=proj(x,oy-ry-1.0,0);txt(ctx,k,p[0],p[1],'#586f87',11,'center','bold')}for(const [k,y] of gy){let p=proj(ox+rx+1,y,0);txt(ctx,k,p[0],p[1],'#586f87',11,'center','bold')}}
@@ -499,7 +525,7 @@ function draw3(){
  if(sf){level(-18.8,'روی پی  −18.80',false,'#43586d',-12);level(-20.30,'کف پی  −20.30',false,'#43586d',14)}
  if(solo){
   let r=anchor.source;
-  if(showPour&&rec(anchor).poured)level(pourTop,'روی بتن  −19.55',true,'#6647a1',-8);
+  if(showPour&&rec(anchor).poured)level(pourTop,'روی بتن  −19.55',true,'#414d56',-8);
   if(seen.some(Boolean))level(r.spliceZ,(seen.every(Boolean)?'اتصال  ':seen[0]?'سر پارت ۱  ':'کف پارت ۲  ')+elevText(r.spliceZ),true,'#12589e');
   if(seen[0])level(-22,'پای ستون  −22.00',true,'#146e68',12);
   if(showCage&&rec(anchor).cageInstalled)level(r.pileBottom,'ته کیج  '+elevText(r.pileBottom),false,'#9b5b21');
